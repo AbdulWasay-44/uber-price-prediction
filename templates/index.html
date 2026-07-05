@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Uber Fare Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="card">
+    <h1>🚕 Uber Fare Predictor</h1>
+    <p class="subtitle">Estimate ride price from distance, fuel efficiency &amp; fuel used.</p>
+
+    <form method="POST">
+      <div class="row">
+        <div class="field">
+          <label for="distance">Distance (km)</label>
+          <input type="number" step="0.1" id="distance" name="distance" required
+                 value="{{ form_data.get('distance', '') }}">
+        </div>
+        <div class="field">
+          <label for="fuel_efficiency">Fuel Efficiency (km/l)</label>
+          <input type="number" step="0.1" id="fuel_efficiency" name="fuel_efficiency" required
+                 value="{{ form_data.get('fuel_efficiency', '') }}">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fuel_price">Fuel Price (per liter)</label>
+        <input type="number" step="0.1" id="fuel_price" name="fuel_price" required
+               value="{{ form_data.get('fuel_price', '') }}">
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="ride_type">Ride Type</label>
+          <select id="ride_type" name="ride_type">
+            <option value="Mini">Mini</option>
+            <option value="Sedan" selected>Sedan</option>
+            <option value="SUV">SUV</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="traffic">Traffic</label>
+          <select id="traffic" name="traffic">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="time_of_day">Time of Day</label>
+          <select id="time_of_day" name="time_of_day">
+            <option value="Morning">Morning</option>
+            <option value="Afternoon" selected>Afternoon</option>
+            <option value="Evening">Evening</option>
+            <option value="Night">Night</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="surge">Surge Multiplier</label>
+          <input type="number" step="0.1" id="surge" name="surge" value="1.0">
+        </div>
+      </div>
+
+      <button type="submit">Predict Price</button>
+    </form>
+
+    {% if result %}
+      {% if result.error %}
+        <div class="result error">
+          <strong>Error:</strong> {{ result.error }}
+        </div>
+      {% else %}
+        <div class="result">
+          <div class="price">Rs {{ result.price }}</div>
+          <div class="fuel">Estimated fuel used: {{ result.fuel_used }} L</div>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</body>
+</html>
